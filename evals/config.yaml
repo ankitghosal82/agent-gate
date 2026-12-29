@@ -1,0 +1,17 @@
+schema_version: 1
+adapter: support_agent.adapter:SupportAgentAdapter
+trials: 1
+llm:
+  max_attempts: 5
+  timeout_seconds: 60.0
+  backoff_base_seconds: 2.0
+  backoff_cap_seconds: 60.0
+pricing:
+  input_per_million_usd: 0.0
+  output_per_million_usd: 0.0
+  note: free tier / configured price
+cache:
+  # Writable local cache (git-ignored), relative to the directory the CLI runs in.
+  dir: .agent-gate/cache
+  # Read-only seed recordings, relative to the suite directory.
+  seed_dir: seed_cache

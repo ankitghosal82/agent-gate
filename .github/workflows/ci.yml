@@ -1,0 +1,58 @@
+name: CI
+
+# M1 thin slice: offline unit tests + seed-cache replay of the single eval case.
+# M5 replaces this with the full tests / baseline-eval / candidate-eval / gate topology.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+# Least privilege: the workflow only reads the repository. No model secrets are used:
+# replay reads the committed recordings under evals/seed_cache/ and never calls the API.
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Must match the endpoint and model used to record evals/seed_cache/.
+      LLM_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai/
+      LLM_AGENT_MODEL: gemini-3.1-flash-lite
+      LLM_RPM: "10"
+    steps:
+      - name: Check out repository
+        # actions/checkout v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Set up Python 3.13
+        # actions/setup-python v7.1.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.13"
+
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Validate eval config, cases and adapter
+        run: agent-gate validate --suite-dir evals
+
+      - name: Run unit tests (no network)
+        run: pytest -q
+
+      - name: Replay the eval case from the committed seed cache
+        run: agent-gate run --suite-dir evals --case refund-valid-recent --cache-mode replay --out reports/ci-replay
+
+      - name: Upload eval report, summary and traces
+        if: always()
+        # actions/upload-artifact v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ci-replay-report
+          path: reports/ci-replay
+          if-no-files-found: warn

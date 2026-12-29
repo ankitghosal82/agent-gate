@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-gate"
+version = "0.1.0"
+description = "Evaluation harness that blocks AI agent regressions on pull requests"
+requires-python = ">=3.13"
+dependencies = [
+    "openai>=3.76.1,<4",
+    "pydantic>=2.14.4,<3",
+    "PyYAML>=6.0.5,<7",
+    "python-dotenv>=1.2.5,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.2.0,<10",
+]
+
+[project.scripts]
+agent-gate = "agent_gate.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_gate", "src/support_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
