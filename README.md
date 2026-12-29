@@ -215,7 +215,7 @@ is M5.
 | Milestone | Branch | Status | PR |
 | --- | --- | --- | --- |
 | M0 — docs, repo scaffold | `m0-planning` | merged | [#1](https://github.com/ankitghosal82/agent-gate/pull/1) |
-| M1 — thin end-to-end slice | `m1-thin-slice` | this PR | _to be linked_ |
+| M1 — thin end-to-end slice | `m1-thin-slice` | this PR | [#2](https://github.com/ankitghosal82/agent-gate/pull/2) |
 | M2 — demo agent, 30 cases, 3 trials | — | next | — |
 | M3 — LLM judge + owner-labeled calibration | — | planned | — |
 | M4 — statistics + PR regression gate | — | planned | — |
