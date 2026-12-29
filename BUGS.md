@@ -11,8 +11,9 @@ Format: ID — date — what happened — cause — fix — prevention / follow-
   Follow-up: M0/M5 scripts should resolve `gh` via PATH or the standard install path.
 
 - **E-002 — 2026-12-29 — `gh auth status`: not logged in.**
-  Owner must run `gh auth login` themselves. No token was requested. Blocking only
-  GitHub repo/PR creation, not local planning docs.
+  Owner ran `gh auth login` themselves (account `ankitghosal82`); no token was shared.
+  **Resolved same day:** public repo `ankitghosal82/agent-gate` created and M0 PR #1
+  opened. This only blocked GitHub setup, not local planning docs.
 
 ## Code bugs
 
